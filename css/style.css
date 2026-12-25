@@ -1,0 +1,311 @@
+/* 1. Colours as :root variables */
+:root {
+    --ink: #1d1640;
+    --muted: #554f73;
+    --paper: #f6f4ff;
+    --surface: #ffffff;
+    --violet: #5b3fd6;
+    --midnight: #241760;
+    --coral: #ff7a66;
+    --mint: #2fbfa5;
+    --line: #ddd7f5;
+    --shadow: rgba(36, 23, 96, 0.16);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* 5. Font stack for body, sizes in rem */
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--ink);
+    background-color: var(--paper);
+}
+
+/* 5. Google Font for headings */
+h1,
+h2,
+h3,
+.brand {
+    font-family: "Bricolage Grotesque", Verdana, sans-serif;
+    line-height: 1.15;
+}
+
+h1 {
+    font-size: 2.25rem;
+    margin: 0 0 1rem;
+}
+
+h2 {
+    font-size: 1.7rem;
+    margin: 3rem 0 1.25rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+    margin: 0 0 0.5rem;
+}
+
+p {
+    color: var(--muted);
+}
+
+main>h1+p {
+    font-size: 1.35rem;
+}
+
+/* 2. Centred content with max-width, margin and padding */
+.container {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+}
+
+/* 6. Sticky Flexbox nav with hover and focus */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--midnight);
+    border-bottom: 0.25rem solid var(--coral);
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.nav a {
+    color: var(--surface);
+    text-decoration: none;
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.3s, color 0.3s;
+    /* 8. transition */
+}
+
+.nav .brand {
+    font-size: 1.35rem;
+    padding-left: 0;
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+    background-color: var(--violet);
+    color: var(--surface);
+}
+
+.nav-links a[aria-current="page"] {
+    background-color: var(--coral);
+    color: var(--ink);
+}
+
+.nav a:focus-visible {
+    outline: 0.15rem solid var(--surface);
+}
+
+/* 3. Responsive images, one rounded with shadow */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.rounded {
+    width: 15rem;
+    margin: 0 auto;
+    border-radius: 50% 50% 1.5rem 1.5rem;
+    border: 0.4rem solid var(--coral);
+    box-shadow: 0 1rem 2rem var(--shadow);
+}
+
+img[src="images/desk.jpg"] {
+    width: 100%;
+    height: 40rem;
+    object-fit: cover;
+    border-radius: 1.5rem 0.25rem;
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+    background: linear-gradient(135deg, var(--midnight), var(--violet));
+    border-radius: 2rem 0.5rem;
+}
+
+.hero h1,
+.hero p {
+    color: var(--surface);
+}
+
+/* 7. Grid of cards: 1 column on phones */
+.cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.card {
+    background-color: var(--surface);
+    border: 0.0625rem solid var(--line);
+    border-left: 0.4rem solid var(--violet);
+    border-radius: 0.5rem 1.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 0.5rem 1.25rem var(--shadow);
+}
+
+.card:nth-child(2) {
+    border-left-color: var(--coral);
+}
+
+.card:nth-child(3) {
+    border-left-color: var(--mint);
+}
+
+/* 4. Styled table */
+.table-wrap {
+    overflow-x: auto;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1.25rem var(--shadow);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--surface);
+}
+
+th,
+td {
+    border: 0.0625rem solid var(--line);
+    padding: 0.85rem 1rem;
+    text-align: left;
+}
+
+th {
+    background-color: var(--violet);
+    color: var(--surface);
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--paper);
+}
+
+/* 4. Styled form with readable inputs */
+form {
+    max-width: 34rem;
+    background-color: var(--surface);
+    border-top: 0.4rem solid var(--violet);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 0.75rem 1.5rem var(--shadow);
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+input,
+textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 0.125rem solid var(--line);
+    border-radius: 0.5rem;
+}
+
+input:focus,
+textarea:focus {
+    outline: 0.15rem solid var(--coral);
+    border-color: var(--violet);
+}
+
+button {
+    font: inherit;
+    font-weight: 600;
+    color: var(--surface);
+    background-color: var(--violet);
+    border: 0.125rem solid var(--violet);
+    border-radius: 2rem;
+    padding: 0.65rem 1.5rem;
+    cursor: pointer;
+}
+
+button[type="reset"] {
+    margin-left: 0.5rem;
+    color: var(--violet);
+    background-color: var(--surface);
+}
+
+button:hover,
+button:focus,
+button:active {
+    color: var(--surface);
+    background-color: var(--violet);
+}
+
+button:focus-visible {
+    outline: 0.2rem solid var(--coral);
+}
+
+footer {
+    border-top: 0.125rem solid var(--line);
+    font-size: 0.9rem;
+}
+
+/* 8. Mobile-first media queries */
+@media (min-width: 40rem) {
+    h1 {
+        font-size: 3rem;
+    }
+
+    .hero {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 3rem;
+    }
+
+    .rounded {
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 60rem) {
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (min-width: 60rem) {
+        img[src="images/desk.jpg"] {
+            height: 30rem;
+        }
+    }
+}
